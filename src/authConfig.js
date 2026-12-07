@@ -9,6 +9,7 @@ export const msalConfig = {
     clientId: isMsalConfigured ? clientId : '00000000-0000-0000-0000-000000000000',
     authority: `https://login.microsoftonline.com/${tenantId}`,
     redirectUri: window.location.origin,
+    postLogoutRedirectUri: window.location.origin,
   },
   cache: {
     cacheLocation: 'sessionStorage',

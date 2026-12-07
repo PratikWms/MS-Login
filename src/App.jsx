@@ -26,7 +26,9 @@ function App() {
   const [statusMessage, setStatusMessage] = useState('')
 
   const activeAccount = instance.getActiveAccount() || accounts[0]
+  const isSignedIn = Boolean(isAuthenticated && activeAccount)
   const isBusy = inProgress !== 'none'
+  const userName = activeAccount?.name || activeAccount?.username || ''
 
   async function handleMicrosoftLogin() {
     setStatusMessage('')
@@ -53,7 +55,9 @@ function App() {
     try {
       await instance.logoutPopup({
         account: activeAccount,
+        postLogoutRedirectUri: window.location.origin,
       })
+      instance.setActiveAccount(null)
     } catch (error) {
       setStatusMessage(error?.message || 'Sign-out failed.')
     }
@@ -61,25 +65,22 @@ function App() {
 
   return (
     <main className="login-page">
+      {isSignedIn && (
+        <header className="top-bar">
+          <button
+            type="button"
+            className="ms-button ms-button-secondary"
+            onClick={handleLogout}
+            disabled={isBusy}
+          >
+            {isBusy ? 'Logging out...' : 'Logout'}
+          </button>
+        </header>
+      )}
+
       <div className="login-center">
-        {isAuthenticated && activeAccount ? (
-          <div className="account-card">
-            <p className="account-greeting">Signed in as</p>
-            <h1 className="account-name">
-              {activeAccount.name || activeAccount.username}
-            </h1>
-            {activeAccount.name && activeAccount.username && (
-              <p className="account-email">{activeAccount.username}</p>
-            )}
-            <button
-              type="button"
-              className="ms-button ms-button-secondary"
-              onClick={handleLogout}
-              disabled={isBusy}
-            >
-              Sign out
-            </button>
-          </div>
+        {isSignedIn ? (
+          <h1 className="greeting-title">Hello {userName}</h1>
         ) : (
           <button
             type="button"
