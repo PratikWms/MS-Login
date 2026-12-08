@@ -18,5 +18,6 @@ export const msalConfig = {
 
 export const loginRequest = {
   scopes: ['User.Read'],
-  prompt: 'login',
+  prompt: 'select_account',
+  extraQueryParameters: { max_age: '0' },
 }
