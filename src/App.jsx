@@ -53,10 +53,7 @@ function App() {
   async function handleLogout() {
     setStatusMessage('')
     try {
-      await instance.logoutPopup({
-        account: activeAccount,
-        postLogoutRedirectUri: window.location.origin,
-      })
+      await instance.clearCache({ account: activeAccount })
       instance.setActiveAccount(null)
     } catch (error) {
       setStatusMessage(error?.message || 'Sign-out failed.')
